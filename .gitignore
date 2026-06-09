@@ -1,0 +1,20 @@
+# Secrets — never commit
+.env
+
+# Real client configs (only the example is tracked)
+farmacias/*.yaml
+!farmacias/pharmacy-example.yaml
+
+# Raw exported flows & backups (may contain client data)
+pull/
+backups/
+
+# Python
+__pycache__/
+*.pyc
+.venv/
+venv/
+
+# OS
+.DS_Store
+Thumbs.db

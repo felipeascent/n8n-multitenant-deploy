@@ -1,0 +1,33 @@
+# Per-tenant configuration. One file per client.
+# This is an EXAMPLE with fictional IDs — copy it to create a real tenant.
+# Real tenant files are gitignored (they hold instance-specific IDs).
+
+nome: Pharmacy Example
+slug: pharmacy-example
+n8n_url: https://n8n-example.your-domain.com
+
+# The API key is NOT stored here. It comes from an env var (see .env.example).
+api_key_env: N8N_KEY_PHARMACY_EXAMPLE
+
+# Real credential IDs for THIS n8n instance.
+# At deploy time these replace the placeholders inside flows/*.json.
+# (Fictional values below — replace with your instance's real IDs.)
+replacements:
+  SUBSTITUIR_ID_POSTGRES_MAQUINA: "CRED_PG_0000000000000001"
+  SUBSTITUIR_ID_POSTGRES_MANIPULACAO: "CRED_PG_0000000000000002"
+  SUBSTITUIR_ID_OPENAI: "CRED_OPENAI_000000000001"
+  SUBSTITUIR_ID_WHATSAPP_ENVIO: "CRED_WA_00000000000001"
+  SUBSTITUIR_ID_REDIS: "CRED_REDIS_0000000000001"
+  SUBSTITUIR_ID_S3: "CRED_S3_000000000000001"
+  SUBSTITUIR_BROWSERLESS_TOKEN: "Bearer your-browserless-token"
+  SUBSTITUIR_STORAGE_AUTH_TOKEN: "Bearer your-storage-token"
+
+# Map: template name (flows/<name>.json) -> workflow ID in THIS instance.
+# On the first deploy leave the ID as "" — the script CREATES the workflow
+# and returns the new ID for you to paste back here.
+workflows:
+  receptor: ""
+  roteador: ""
+  funil-inicial: ""
+  closer-checkout: ""
+  pos-venda: ""
